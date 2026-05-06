@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventaris Barang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 48%;
+      padding: 10px;
+      margin: 5px 1%;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Daftar Inventaris Barang</h2>
+
+  <input type="text" id="nama" placeholder="Nama Barang">
+  <input type="number" id="harga" placeholder="Harga Barang">
+  <button onclick="tambahBarang()">Simpan</button>
+
+  <p id="error" class="error"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nama Barang</th>
+        <th>Harga</th>
+      </tr>
+    </thead>
+    <tbody id="tabelBarang"></tbody>
+  </table>
+</div>
+
+<script>
+function tambahBarang() {
+  const nama = document.getElementById("nama").value.trim();
+  const harga = document.getElementById("harga").value.trim();
+  const error = document.getElementById("error");
+
+  // Validasi
+  if (nama === "" || harga === "") {
+    error.textContent = "Semua field harus diisi!";
+    return;
+  }
+
+  error.textContent = "";
+
+  const tabel = document.getElementById("tabelBarang");
+  const row = tabel.insertRow();
+
+  const cellNama = row.insertCell(0);
+  const cellHarga = row.insertCell(1);
+
+  cellNama.textContent = nama;
+  cellHarga.textContent = "Rp " + Number(harga).toLocaleString("id-ID");
+
+  // Highlight harga > 100.000
+  if (harga > 100000) {
+    cellHarga.style.color = "red";
+    cellHarga.style.fontWeight = "bold";
+  }
+
+  // Reset input
+  document.getElementById("nama").value = "";
+  document.getElementById("harga").value = "";
+
+  alert("Barang berhasil ditambahkan!");
+}
+</script>
+
+</body>
+</html>
